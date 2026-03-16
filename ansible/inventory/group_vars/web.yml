@@ -1,0 +1,4 @@
+# Variables aplicadas automáticamente a todos los hosts del grupo [web]
+# Se separan aquí del playbook para no exponer credenciales en el código principal
+# En producción este fichero debería estar cifrado con ansible-vault
+acr_password: "4BIBjy46ht3LoY3u02khktVd8J8YvqpllCiY8CY2xnWh7uDfXOV1JQQJ99CCAC5T7U2Eqg7NAAACAZCRexcx"

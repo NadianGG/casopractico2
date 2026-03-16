@@ -1,0 +1,5 @@
+---
+# Playbook principal de entrada: orquesta la ejecución en orden
+# 1º despliega el portfolio en la VM, 2º despliega Jenkins en AKS
+- import_playbook: vm-portfolio.yml
+- import_playbook: aks-jenkins.yml

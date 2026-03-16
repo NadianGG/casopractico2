@@ -1,0 +1,587 @@
+/* =============================================================================
+   global.css — Estilos del portfolio de Nadián
+   Sin frameworks. CSS vanilla con custom properties.
+   ============================================================================= */
+
+/* ---------- Reset & base ---------- */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+:root {
+  --color-bg:       #0f1117;
+  --color-surface:  #1a1d27;
+  --color-border:   #2a2d3e;
+  --color-text:     #e2e4ef;
+  --color-muted:    #7c809a;
+  --color-accent:   #7c6af7;
+  --color-accent2:  #56d0e0;
+  --color-done:     #4caf7d;
+  --color-progress: #f0a93a;
+  --font-sans:      'Segoe UI', system-ui, -apple-system, sans-serif;
+  --font-mono:      'Consolas', 'Fira Code', monospace;
+  --radius:         10px;
+  --radius-sm:      6px;
+  --max-w:          820px;
+  --shadow:         0 2px 16px rgba(0,0,0,.45);
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: var(--font-sans);
+  background-color: var(--color-bg);
+  color: var(--color-text);
+  line-height: 1.7;
+  font-size: 1rem;
+}
+
+a {
+  color: var(--color-accent2);
+  text-decoration: none;
+}
+a:hover { text-decoration: underline; }
+
+ul { list-style: none; }
+
+/* ---------- HERO ---------- */
+.hero {
+  background: linear-gradient(135deg, #141727 0%, #1e1640 60%, #0f1117 100%);
+  padding: 5rem 2rem 4rem;
+  border-bottom: 1px solid var(--color-border);
+}
+
+.hero-inner {
+  max-width: 1000px;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  gap: 3.5rem;
+}
+
+.hero-text {
+  flex: 1;
+  min-width: 0;
+}
+
+/* ---------- HERO PHOTO ---------- */
+.hero-photo-wrap {
+  flex-shrink: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.6rem;
+}
+
+.hero-photo-ring {
+  width: 260px;
+  height: 320px;
+  border-radius: 140px 140px 120px 120px;
+  overflow: hidden;
+  border: 3px solid transparent;
+  background: linear-gradient(var(--color-bg), var(--color-bg)) padding-box,
+              linear-gradient(160deg, var(--color-accent), var(--color-accent2)) border-box;
+  box-shadow: 0 0 30px rgba(124,106,247,0.3), 0 8px 40px rgba(0,0,0,0.6);
+  transition: transform 0.35s, box-shadow 0.35s;
+  position: relative;
+}
+
+.hero-photo-ring::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to bottom, transparent 55%, rgba(14,16,22,0.55) 100%);
+  pointer-events: none;
+  border-radius: inherit;
+}
+
+.hero-photo-ring:hover {
+  transform: translateY(-6px) scale(1.02);
+  box-shadow: 0 0 45px rgba(86,208,224,0.35), 0 16px 48px rgba(0,0,0,0.7);
+}
+
+.hero-photo {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center top;
+  display: block;
+}
+
+.hero-photo-caption {
+  font-size: 0.78rem;
+  color: var(--color-muted);
+  letter-spacing: 0.03em;
+}
+
+/* ---------- ABOUT CHIPS ---------- */
+.about-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-top: 1.25rem;
+}
+
+.about-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  background: rgba(124,106,247,0.1);
+  border: 1px solid rgba(124,106,247,0.25);
+  color: var(--color-text);
+  font-size: 0.82rem;
+  padding: 0.3rem 0.85rem;
+  border-radius: 9999px;
+}
+
+.hero h1 {
+  font-size: clamp(1.8rem, 4vw, 2.8rem);
+  font-weight: 800;
+  letter-spacing: -0.5px;
+  margin-bottom: 0.75rem;
+}
+
+.highlight {
+  background: linear-gradient(90deg, var(--color-accent), var(--color-accent2));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.tagline {
+  color: var(--color-muted);
+  font-size: 1.05rem;
+  margin-bottom: 2rem;
+}
+
+/* Navegación en el hero */
+.hero-nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+  justify-content: flex-start;
+}
+
+.hero-nav a {
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  color: var(--color-text);
+  padding: 0.4rem 1rem;
+  border-radius: 9999px;
+  font-size: 0.875rem;
+  transition: background 0.2s, border-color 0.2s;
+}
+
+.hero-nav a:hover {
+  background: var(--color-accent);
+  border-color: var(--color-accent);
+  color: #fff;
+  text-decoration: none;
+}
+
+/* ---------- SECCIONES ---------- */
+.section {
+  padding: 4rem 1.5rem;
+}
+
+.section.alt {
+  background-color: var(--color-surface);
+}
+
+.section-inner {
+  max-width: var(--max-w);
+  margin: 0 auto;
+}
+
+.section-title {
+  font-size: 1.6rem;
+  font-weight: 700;
+  margin-bottom: 1.5rem;
+  padding-bottom: 0.6rem;
+  border-bottom: 2px solid var(--color-accent);
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.section-icon {
+  font-size: 1.4rem;
+}
+
+.section-sub {
+  color: var(--color-muted);
+  margin-bottom: 1.25rem;
+}
+
+.section-inner p + p {
+  margin-top: 0.75rem;
+}
+
+/* ---------- CARDS ---------- */
+.card {
+  background: var(--color-bg);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius);
+  padding: 1.5rem;
+  margin-bottom: 1.25rem;
+  box-shadow: var(--shadow);
+  transition: border-color 0.2s;
+}
+
+.card:hover {
+  border-color: var(--color-accent);
+}
+
+.card-header {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+  margin-bottom: 0.6rem;
+}
+
+.card-header h3 {
+  font-size: 1.1rem;
+  font-weight: 600;
+  flex: 1;
+}
+
+.highlight-card {
+  border-color: var(--color-accent);
+  background: linear-gradient(135deg, #1a1d27 0%, #1e1640 100%);
+}
+
+.detail {
+  color: var(--color-muted);
+  font-size: 0.9rem;
+  margin-top: 0.5rem;
+}
+
+/* ---------- BADGES ---------- */
+.badge {
+  display: inline-block;
+  padding: 0.2rem 0.7rem;
+  border-radius: 9999px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  background: var(--color-border);
+  color: var(--color-muted);
+  white-space: nowrap;
+}
+
+.badge-done {
+  background: rgba(76, 175, 125, 0.15);
+  color: var(--color-done);
+}
+
+.badge-progress {
+  background: rgba(240, 169, 58, 0.15);
+  color: var(--color-progress);
+}
+
+/* ---------- TIMELINE ---------- */
+.timeline {
+  position: relative;
+  padding-left: 1.5rem;
+}
+
+.timeline::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: 2px;
+  background: linear-gradient(to bottom, var(--color-accent), transparent);
+  border-radius: 2px;
+}
+
+.timeline-item {
+  position: relative;
+}
+
+.timeline-item::before {
+  content: '';
+  position: absolute;
+  left: -1.65rem;
+  top: 1.4rem;
+  width: 10px;
+  height: 10px;
+  background: var(--color-accent);
+  border-radius: 50%;
+  border: 2px solid var(--color-bg);
+}
+
+/* ---------- TECH LIST (chips inline) ---------- */
+.tech-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-top: 0.75rem;
+}
+
+.tech-list li {
+  background: var(--color-border);
+  color: var(--color-muted);
+  font-size: 0.78rem;
+  font-family: var(--font-mono);
+  padding: 0.2rem 0.6rem;
+  border-radius: var(--radius-sm);
+}
+
+/* ---------- TAG GRID (cursos) ---------- */
+.tag-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+  margin-top: 0.5rem;
+}
+
+.tag {
+  background: var(--color-bg);
+  border: 1px solid var(--color-border);
+  color: var(--color-text);
+  padding: 0.35rem 0.85rem;
+  border-radius: 9999px;
+  font-size: 0.85rem;
+  transition: border-color 0.2s, color 0.2s;
+}
+
+.tag:hover {
+  border-color: var(--color-accent2);
+  color: var(--color-accent2);
+}
+
+/* ---------- HERO CONTACT STRIP ---------- */
+.hero-contact {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  justify-content: flex-start;
+  margin-top: 1rem;
+}
+
+.contact-chip {
+  background: transparent;
+  border: 1px solid var(--color-border);
+  color: var(--color-muted);
+  padding: 0.3rem 0.85rem;
+  border-radius: 9999px;
+  font-size: 0.8rem;
+  transition: border-color 0.2s, color 0.2s;
+}
+
+.contact-chip:hover {
+  border-color: var(--color-accent2);
+  color: var(--color-accent2);
+  text-decoration: none;
+}
+
+/* ---------- TFM (details expandible) ---------- */
+.tfm-details {
+  margin-top: 1rem;
+  border-top: 1px solid var(--color-border);
+  padding-top: 0.75rem;
+}
+
+.tfm-summary {
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--color-text);
+  user-select: none;
+  list-style: none;
+}
+
+.tfm-summary::-webkit-details-marker { display: none; }
+
+.tfm-summary::before {
+  content: '▶';
+  font-size: 0.6rem;
+  color: var(--color-accent);
+  transition: transform 0.2s;
+  flex-shrink: 0;
+}
+
+details[open] .tfm-summary::before {
+  transform: rotate(90deg);
+}
+
+.tfm-content {
+  margin-top: 0.75rem;
+  padding-left: 0.25rem;
+}
+
+.tfg-link {
+  display: inline-block;
+  margin: 0.6rem 0 0.25rem;
+  font-size: 0.85rem;
+  color: var(--color-accent2);
+}
+
+/* ---------- CERT TRACK ---------- */
+.cert-track {
+  margin-top: 1rem;
+  border-top: 1px solid var(--color-border);
+  padding-top: 0.75rem;
+}
+
+.cert-track-title {
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--color-muted);
+  margin-bottom: 0.85rem;
+}
+
+.cert-item {
+  margin-bottom: 0.75rem;
+}
+
+.cert-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 0.85rem;
+  margin-bottom: 0.35rem;
+}
+
+.progress-bar {
+  height: 5px;
+  background: var(--color-border);
+  border-radius: 9999px;
+  overflow: hidden;
+}
+
+.progress-fill {
+  height: 100%;
+  background: linear-gradient(90deg, var(--color-accent), var(--color-accent2));
+  border-radius: 9999px;
+}
+
+/* ---------- PROJECT GRID ---------- */
+.project-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+  gap: 1.25rem;
+  margin-top: 0.5rem;
+}
+
+.project-card {
+  background: var(--color-bg);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius);
+  padding: 1.4rem;
+  display: flex;
+  gap: 1rem;
+  align-items: flex-start;
+  box-shadow: var(--shadow);
+  transition: border-color 0.2s, transform 0.2s;
+}
+
+.project-card:hover {
+  border-color: var(--color-accent);
+  transform: translateY(-3px);
+}
+
+.project-icon {
+  font-size: 1.8rem;
+  flex-shrink: 0;
+  line-height: 1;
+  margin-top: 0.15rem;
+}
+
+.project-card h3 {
+  font-size: 1rem;
+  font-weight: 600;
+  margin-bottom: 0.4rem;
+}
+
+.project-card p {
+  font-size: 0.88rem;
+  color: var(--color-muted);
+  line-height: 1.6;
+}
+
+/* ---------- CONTACT SECTION ---------- */
+.contact-intro {
+  color: var(--color-muted);
+  margin-bottom: 1.5rem;
+}
+
+.contact-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+}
+
+.contact-card {
+  display: flex;
+  align-items: center;
+  gap: 0.85rem;
+  background: var(--color-bg);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius);
+  padding: 1rem 1.25rem;
+  color: var(--color-text);
+  flex: 1;
+  min-width: 185px;
+  transition: border-color 0.2s, transform 0.2s;
+}
+
+.contact-card:hover {
+  border-color: var(--color-accent2);
+  transform: translateY(-3px);
+  text-decoration: none;
+  color: var(--color-text);
+}
+
+.contact-card-icon {
+  font-size: 1.5rem;
+  flex-shrink: 0;
+}
+
+.contact-card small {
+  display: block;
+  color: var(--color-muted);
+  font-size: 0.78rem;
+  margin-top: 0.1rem;
+}
+
+/* ---------- FOOTER ---------- */
+.footer {
+  background: var(--color-surface);
+  border-top: 1px solid var(--color-border);
+  text-align: center;
+  padding: 2rem 1.5rem;
+  color: var(--color-muted);
+  font-size: 0.875rem;
+}
+
+.footer strong { color: var(--color-text); }
+
+/* ---------- Responsive ---------- */
+@media (max-width: 750px) {
+  .hero-inner {
+    flex-direction: column-reverse;
+    text-align: center;
+  }
+  .hero-nav, .hero-contact {
+    justify-content: center;
+  }
+  .hero-photo-ring {
+    width: 180px;
+    height: 220px;
+  }
+}
+
+@media (max-width: 600px) {
+  .section { padding: 3rem 1rem; }
+  .hero    { padding: 3.5rem 1rem 3rem; }
+}

@@ -1,0 +1,375 @@
+---
+// src/pages/index.astro
+import Layout from '../layouts/Layout.astro';
+---
+<Layout title="Nadián — Portfolio">
+
+  <header class="hero">
+    <div class="hero-inner">
+      <div class="hero-text">
+        <h1>Hola, soy <span class="highlight">Nadián</span></h1>
+        <p class="tagline">
+          Matemático · Desarrollador Backend · Cloud &amp; DevOps · IA aplicada · Ciberseguridad
+        </p>
+        <nav class="hero-nav" aria-label="Secciones del portfolio">
+          <a href="#sobre-mi">Sobre mí</a>
+          <a href="#experiencia">Experiencia</a>
+          <a href="#formacion">Formación</a>
+          <a href="#proyectos">Proyectos</a>
+          <a href="#cursos">Cursos</a>
+          <a href="#contacto">Contacto</a>
+        </nav>
+        <div class="hero-contact">
+          <a href="mailto:nadiangg98@gmail.com" class="contact-chip">✉️ nadiangg98@gmail.com</a>
+          <a href="https://www.linkedin.com/feed/" target="_blank" rel="noopener" class="contact-chip">🔗 LinkedIn</a>
+        </div>
+      </div>
+      <div class="hero-photo-wrap">
+        <div class="hero-photo-ring">
+          <img src="/avatar.jpg" alt="Nadián" class="hero-photo" />
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main>
+
+    <!-- ======== SOBRE MÍ ======== -->
+    <section id="sobre-mi" class="section">
+      <div class="section-inner">
+        <h2 class="section-title">
+          <span class="section-icon" aria-hidden="true">👤</span> Sobre mí
+        </h2>
+        <p>
+          Soy <strong>Nadián</strong>, graduado en <em>Matemáticas</em> por la
+          <strong>Universidad de LL</strong>. Combino una base teórica sólida con
+          experiencia práctica en desarrollo de software, con especial interés en
+          la automatización, las operaciones en la nube y la inteligencia artificial.
+        </p>
+        <p>
+          Actualmente compagino dos másteres: uno en <strong>Ciberseguridad e
+          Inteligencia de Datos</strong> (pendiente de TFM) y otro en
+          <strong>DevOps &amp; Cloud</strong>. La ciberseguridad ha sido una formación
+          complementaria que me ha dado una visión más completa del desarrollo de
+          software: entender cómo se atacan los sistemas me ayuda a construirlos mejor.
+          Lo que realmente me motiva es <em>automatizar procesos, diseñar infraestructuras
+          robustas y explorar el potencial de la IA</em> aplicada a entornos reales.
+        </p>
+        <div class="about-chips">
+          <span class="about-chip">🇬🇧 Inglés B1 certificado · nivel funcional elevado por uso diario en programación</span>
+          <span class="about-chip">🚗 Carné de conducir</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======== EXPERIENCIA ======== -->
+    <section id="experiencia" class="section alt">
+      <div class="section-inner">
+        <h2 class="section-title">
+          <span class="section-icon" aria-hidden="true">💼</span> Experiencia
+        </h2>
+
+        <div class="timeline">
+
+          <article class="timeline-item card">
+            <div class="card-header">
+              <h3>Prácticas — Cenit Consultora</h3>
+              <span class="badge">~2 meses · Prácticas de Grado</span>
+            </div>
+            <p>Desarrollo y diseño de <strong>dashboards</strong> de análisis y reporte para clientes.</p>
+            <ul class="tech-list">
+              <li>Power BI</li>
+              <li>SQL</li>
+              <li>Análisis de datos</li>
+              <li>Visualización</li>
+            </ul>
+          </article>
+
+          <article class="timeline-item card">
+            <div class="card-header">
+              <h3>Prácticas — ITOP</h3>
+              <span class="badge">~2 meses · Prácticas de Máster</span>
+            </div>
+            <p>Limpieza y transformación de datos mediante <strong>ETLs</strong>, construcción de pipelines de datos y elaboración de informes visuales con Power BI.</p>
+            <ul class="tech-list">
+              <li>ETL</li>
+              <li>Limpieza de datos</li>
+              <li>Power BI</li>
+              <li>SQL</li>
+              <li>Python</li>
+            </ul>
+          </article>
+
+          <article class="timeline-item card">
+            <div class="card-header">
+              <h3>Programador Backend — C# / .NET</h3>
+              <span class="badge">1 año</span>
+            </div>
+            <p>
+              Desarrollo de APIs RESTful y servicios backend en <strong>C# (.NET)</strong>.
+              Trabajo con bases de datos relacionales (SQL Server), arquitecturas orientadas
+              a servicios, pruebas unitarias y revisión de código en equipos ágiles.
+            </p>
+            <ul class="tech-list">
+              <li>C# / .NET</li>
+              <li>SQL Server</li>
+              <li>REST APIs</li>
+              <li>Git</li>
+              <li>Metodologías ágiles</li>
+            </ul>
+          </article>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ======== FORMACIÓN ======== -->
+    <section id="formacion" class="section">
+      <div class="section-inner">
+        <h2 class="section-title">
+          <span class="section-icon" aria-hidden="true">🎓</span> Formación
+        </h2>
+
+        <div class="timeline">
+          <article class="timeline-item card">
+            <div class="card-header">
+              <h3>Grado en Matemáticas</h3>
+              <span class="badge badge-done">Completado</span>
+            </div>
+            <p>Universidad de LL</p>
+            <p class="detail">
+              Especialización en álgebra, análisis matemático, probabilidad y
+              estadística. Base formal para modelado, algoritmos y análisis de datos.
+            </p>
+            <details class="tfm-details">
+              <summary class="tfm-summary">
+                📄 TFG — Modelos matemáticos y teoría de juegos aplicados a la dinámica de la malaria
+                <span class="badge badge-done">Completado</span>
+              </summary>
+              <div class="tfm-content">
+                <p class="detail">
+                  Aplicación de modelos matemáticos y teoría de juegos para analizar
+                  la dinámica de transmisión de la malaria. Combina análisis diferencial,
+                  equilibrios de Nash y simulación computacional para modelar estrategias
+                  de control epidemiológico.
+                </p>
+                <a href="https://riull.ull.es/xmlui/handle/915/41891" target="_blank" rel="noopener" class="tfg-link">
+                  🔗 Ver publicación en repositorio ULL
+                </a>
+                <ul class="tech-list">
+                  <li>Teoría de juegos</li>
+                  <li>EDOs / Modelado matemático</li>
+                  <li>Epidemiología matemática</li>
+                  <li>Python / MATLAB</li>
+                </ul>
+              </div>
+            </details>
+          </article>
+
+          <article class="timeline-item card">
+            <div class="card-header">
+              <h3>Máster en Ciberseguridad e Inteligencia de Datos</h3>
+              <span class="badge badge-progress">En curso</span>
+            </div>
+            <p class="detail">
+              Seguridad ofensiva y defensiva, análisis forense, machine learning
+              aplicado a la ciberseguridad, tratamiento y visualización de datos.
+            </p>
+            <details class="tfm-details">
+              <summary class="tfm-summary">
+                🔬 TFM — RAG aplicado a Ciberseguridad
+                <span class="badge badge-progress">En progreso</span>
+              </summary>
+              <div class="tfm-content">
+                <p class="detail">
+                  Sistema de consulta inteligente sobre documentación de seguridad (CVEs,
+                  NIST, MITRE ATT&amp;CK) combinando <strong>LLMs</strong> con bases de
+                  datos vectoriales para respuestas contextualizadas y trazables.
+                </p>
+                <ul class="tech-list">
+                  <li>LangChain / LlamaIndex</li>
+                  <li>FAISS / Chroma</li>
+                  <li>Python</li>
+                  <li>NIST / MITRE ATT&amp;CK</li>
+                </ul>
+              </div>
+            </details>
+          </article>
+
+          <article class="timeline-item card">
+            <div class="card-header">
+              <h3>Máster en DevOps &amp; Cloud</h3>
+              <span class="badge badge-progress">En curso</span>
+            </div>
+            <p class="detail">
+              CI/CD, contenedores (Docker/Podman), Kubernetes, infraestructura como
+              código (Terraform/Ansible), plataformas cloud (Azure) y observabilidad.
+            </p>
+            <div class="cert-track">
+              <p class="cert-track-title">🏆 Certificaciones Azure — en camino</p>
+              <div class="cert-item">
+                <div class="cert-header">
+                  <span>☁️ AZ-900 · Azure Fundamentals</span>
+                  <span class="badge badge-progress">⚡ En progreso</span>
+                </div>
+                <div class="progress-bar"><div class="progress-fill" style="width: 70%"></div></div>
+              </div>
+              <div class="cert-item">
+                <div class="cert-header">
+                  <span>⚙️ AZ-104 · Azure Administrator</span>
+                  <span class="badge">🔒 Próximamente</span>
+                </div>
+                <div class="progress-bar"><div class="progress-fill" style="width: 15%"></div></div>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======== CURSOS ======== -->
+    <section id="cursos" class="section alt">
+      <div class="section-inner">
+        <h2 class="section-title">
+          <span class="section-icon" aria-hidden="true">📚</span> Cursos y Tecnologías
+        </h2>
+        <p class="section-sub">Formación complementaria y tecnologías con las que trabajo:</p>
+        <ul class="tag-grid">
+          <li class="tag">.NET / C#</li>
+          <li class="tag">Python</li>
+          <li class="tag">SQL / SQL Server</li>
+          <li class="tag">Git &amp; GitHub</li>
+          <li class="tag">Docker / Podman</li>
+          <li class="tag">Kubernetes</li>
+          <li class="tag">Terraform</li>
+          <li class="tag">Ansible</li>
+          <li class="tag">Azure / ACR / AKS</li>
+          <li class="tag">CI/CD (Jenkins)</li>
+          <li class="tag">Linux</li>
+          <li class="tag">Machine Learning</li>
+          <li class="tag">LangChain / RAG</li>
+          <li class="tag">Nginx</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ======== PROYECTOS ======== -->
+    <section id="proyectos" class="section">
+      <div class="section-inner">
+        <h2 class="section-title">
+          <span class="section-icon" aria-hidden="true">🛠️</span> Proyectos
+        </h2>
+        <p class="section-sub">Trabajo desarrollado para distintas empresas y clientes a lo largo de mi trayectoria profesional.</p>
+
+        <div class="project-grid">
+
+          <article class="project-card">
+            <div class="project-icon">⚙️</div>
+            <div>
+              <h3>Automatización de procesos</h3>
+              <p>Diseño e implementación de flujos automatizados para optimizar tareas repetitivas en entornos empresariales, reduciendo tiempos operativos y errores manuales.</p>
+              <ul class="tech-list">
+                <li>Python</li>
+                <li>Scripts</li>
+                <li>ETL</li>
+                <li>APIs</li>
+              </ul>
+            </div>
+          </article>
+
+          <article class="project-card">
+            <div class="project-icon">📊</div>
+            <div>
+              <h3>Dashboards con Power BI</h3>
+              <p>Desarrollo de cuadros de mando interactivos para distintos clientes, integrando fuentes de datos heterogéneas y presentando KPIs de negocio de forma clara y accionable.</p>
+              <ul class="tech-list">
+                <li>Power BI</li>
+                <li>SQL</li>
+                <li>DAX</li>
+                <li>Excel</li>
+              </ul>
+            </div>
+          </article>
+
+          <article class="project-card">
+            <div class="project-icon">🤖</div>
+            <div>
+              <h3>Generación de contenido SEO con IA</h3>
+              <p>Sistema de generación automática de contenido optimizado para buscadores aplicado a estrategias de marketing digital, usando modelos de lenguaje y técnicas de prompting avanzado.</p>
+              <ul class="tech-list">
+                <li>LLMs</li>
+                <li>LangChain</li>
+                <li>Python</li>
+                <li>SEO</li>
+              </ul>
+            </div>
+          </article>
+
+          <article class="project-card">
+            <div class="project-icon">📲</div>
+            <div>
+              <h3>Aplicaciones para técnicos de marketing</h3>
+              <p>Desarrollo de herramientas internas para equipos de marketing que integran APIs de plataformas publicitarias, facilitando la gestión de campañas y el análisis del rendimiento.</p>
+              <ul class="tech-list">
+                <li>Google Ads API</li>
+                <li>Meta API</li>
+                <li>Python</li>
+                <li>.NET</li>
+              </ul>
+            </div>
+          </article>
+
+          <article class="project-card">
+            <div class="project-icon">📦</div>
+            <div>
+              <h3>Librerías de uso interno</h3>
+              <p>Diseño y desarrollo de librerías reutilizables para equipos técnicos, estandarizando integraciones comunes, utilidades compartidas y conexiones a servicios externos.</p>
+              <ul class="tech-list">
+                <li>Python</li>
+                <li>C# / .NET</li>
+                <li>NuGet / PyPI</li>
+                <li>Git</li>
+              </ul>
+            </div>
+          </article>
+
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ======== CONTACTO ======== -->
+  <section id="contacto" class="section">
+    <div class="section-inner">
+      <h2 class="section-title">
+        <span class="section-icon" aria-hidden="true">📬</span> Contacto
+      </h2>
+      <p class="contact-intro">
+        ¿Tienes un proyecto interesante o quieres simplemente hablar de tecnología, seguridad o cloud?
+        Escríbeme, estoy siempre disponible.
+      </p>
+      <div class="contact-grid">
+        <a href="mailto:nadiangg98@gmail.com" class="contact-card">
+          <span class="contact-card-icon">✉️</span>
+          <div>
+            <strong>Email</strong>
+            <small>nadiangg98@gmail.com</small>
+          </div>
+        </a>
+        <a href="https://www.linkedin.com/feed/" target="_blank" rel="noopener" class="contact-card">
+          <span class="contact-card-icon">🔗</span>
+          <div>
+            <strong>LinkedIn</strong>
+            <small>linkedin.com/in/nadian</small>
+          </div>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <p>© 2026 <strong>Nadián</strong> · Portfolio personal · Hecho con <a href="https://astro.build" target="_blank" rel="noopener">Astro</a> &mdash; <a href="mailto:nadiangg98@gmail.com">✉️ nadiangg98@gmail.com</a></p>
+  </footer>
+
+</Layout>

@@ -1,0 +1,149 @@
+---
+# Playbook que despliega Jenkins en el cluster AKS usando la imagen del ACR
+# Se ejecuta en localhost porque interact\u00faa con la API de Kubernetes directamente (no necesita SSH)
+- name: Desplegar Jenkins en AKS desde ACR con persistencia
+  hosts: localhost
+  connection: local   # No se conecta por SSH; usa kubectl/kubeconfig localmente
+  gather_facts: false # No necesita facts del sistema local
+
+  vars:
+    ansible_python_interpreter: /home/usuario/.venvs/ansible-k8s/bin/python  # Entorno Python con los m\u00f3dulos kubernetes.core
+    kubeconfig_path: "/home/usuario/.kube/config"  # Credenciales del cluster AKS (generadas con az aks get-credentials)
+
+    namespace: jenkins  # Namespace de Kubernetes dedicado para aislar Jenkins del resto
+
+    acr_login_server: "acrnadianiepqfn.azurecr.io"
+    jenkins_image: "{{ acr_login_server }}/jenkins:casopractico2"  # Imagen de Jenkins subida al ACR
+
+    app_name: jenkins
+    replicas: 1  # Un s\u00f3lo r\u00e9plica; Jenkins no soporta bien escalar horizontalmente por el estado
+
+    jenkins_port: 8080   # Puerto web de la UI de Jenkins
+    jnlp_port: 50000     # Puerto de comunicaci\u00f3n de los agentes Jenkins (JNLP)
+
+    pvc_name: jenkins-pvc
+    storage_size: 8Gi           # Volumen de 8GB para persistir configuraci\u00f3n, jobs y plugins
+    storage_class_name: default # StorageClass por defecto del AKS (Azure Disk)
+
+  tasks:
+    # Crea el namespace dedicado; si ya existe, Kubernetes lo ignora (idempotente)
+    - name: Crear namespace
+      kubernetes.core.k8s:
+        kubeconfig: "{{ kubeconfig_path }}"
+        state: present
+        definition:
+          apiVersion: v1
+          kind: Namespace
+          metadata:
+            name: "{{ namespace }}"
+
+    # PVC para persistir /var/jenkins_home; sin esto se perder\u00eda toda la config al reiniciar el pod
+    - name: Crear PVC de Jenkins
+      kubernetes.core.k8s:
+        kubeconfig: "{{ kubeconfig_path }}"
+        state: present
+        definition:
+          apiVersion: v1
+          kind: PersistentVolumeClaim
+          metadata:
+            name: "{{ pvc_name }}"
+            namespace: "{{ namespace }}"
+          spec:
+            accessModes:
+              - ReadWriteOnce  # Un solo pod puede montar el volumen a la vez
+            resources:
+              requests:
+                storage: "{{ storage_size }}"
+            storageClassName: "{{ storage_class_name }}"
+
+    # Deployment que gestiona el ciclo de vida del pod de Jenkins
+    - name: Crear deployment de Jenkins
+      kubernetes.core.k8s:
+        kubeconfig: "{{ kubeconfig_path }}"
+        state: present
+        definition:
+          apiVersion: apps/v1
+          kind: Deployment
+          metadata:
+            name: "{{ app_name }}"
+            namespace: "{{ namespace }}"
+          spec:
+            replicas: "{{ replicas }}"
+            selector:
+              matchLabels:
+                app: "{{ app_name }}"
+            template:
+              metadata:
+                labels:
+                  app: "{{ app_name }}"
+              spec:
+                securityContext:
+                  fsGroup: 1000   # GID del grupo jenkins; garantiza permisos correctos en el volumen
+                  runAsUser: 1000  # UID del usuario jenkins dentro del contenedor
+                  runAsGroup: 1000
+                containers:
+                  - name: jenkins
+                    image: "{{ jenkins_image }}"
+                    imagePullPolicy: Always  # Siempre descarga la \u00faltima versi\u00f3n del tag
+                    ports:
+                      - containerPort: "{{ jenkins_port }}"
+                      - containerPort: "{{ jnlp_port }}"
+                    volumeMounts:
+                      - name: jenkins-home
+                        mountPath: /var/jenkins_home  # Directorio de datos de Jenkins
+                volumes:
+                  - name: jenkins-home
+                    persistentVolumeClaim:
+                      claimName: "{{ pvc_name }}"  # Monta el PVC creado anteriormente
+
+    # Servicio LoadBalancer que expone Jenkins al exterior con una IP p\u00fablica de Azure
+    - name: Crear servicio web de Jenkins
+      kubernetes.core.k8s:
+        kubeconfig: "{{ kubeconfig_path }}"
+        state: present
+        definition:
+          apiVersion: v1
+          kind: Service
+          metadata:
+            name: jenkins-service
+            namespace: "{{ namespace }}"
+          spec:
+            type: LoadBalancer  # Azure crea autom\u00e1ticamente un Load Balancer p\u00fablico
+            selector:
+              app: "{{ app_name }}"
+            ports:
+              - name: http
+                port: 80
+                targetPort: "{{ jenkins_port }}"  # Redirige el 80 externo al 8080 interno de Jenkins
+              - name: jnlp
+                port: 50000
+                targetPort: "{{ jnlp_port }}"     # Puerto para que los agentes remotos se conecten
+
+    # Espera a que el Deployment aparezca en la API antes de consultar el servicio
+    - name: Esperar a que el deployment exista
+      kubernetes.core.k8s_info:
+        kubeconfig: "{{ kubeconfig_path }}"
+        kind: Deployment
+        api_version: apps/v1
+        namespace: "{{ namespace }}"
+        name: "{{ app_name }}"
+      register: deployment_info
+      retries: 10
+      delay: 10  # Reintenta cada 10 segundos un m\u00e1ximo de 10 veces
+      until: deployment_info.resources | length > 0
+
+    # Recupera los datos del servicio para leer la IP p\u00fablica asignada por Azure
+    - name: Obtener información del servicio
+      kubernetes.core.k8s_info:
+        kubeconfig: "{{ kubeconfig_path }}"
+        kind: Service
+        namespace: "{{ namespace }}"
+        name: jenkins-service
+      register: svc_info
+
+    # Muestra la URL de acceso a Jenkins una vez desplegado
+    - name: Mostrar IP externa del servicio
+      debug:
+        msg: >
+          Jenkins disponible en:
+          http://{{ svc_info.resources[0].status.loadBalancer.ingress[0].ip | default('IP pendiente') }}

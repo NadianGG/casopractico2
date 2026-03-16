@@ -1,0 +1,51 @@
+---
+# Playbook que despliega la aplicación portfolio (imagen Docker desde ACR) en la VM usando Podman
+# Podman se usa en lugar de Docker porque no requiere demonio root (más seguro en VMs)
+- name: Desplegar portfolio desde ACR en contenedor (Podman) - sin comandos
+  hosts: web
+  become: true
+
+  vars:
+    acr_login_server: "acrnadianiepqfn.azurecr.io"   # URL del registro privado de imágenes
+    acr_username: "acrnadianiepqfn"                   # Usuario admin del ACR (generado por Terraform)
+
+    app_image: "{{ acr_login_server }}/portfolio-astro:casopractico2" # Imagen etiquetada como casopractico2
+    app_container_name: web-portfolio
+    app_host_port: 80
+    app_container_port: 80   # cambia si tu app usa 3000/4321/etc.
+
+  pre_tasks:
+    # Instala Podman y sus dependencias de red antes de cualquier tarea de contenedores
+    - name: Instalar Podman y dependencias
+      apt:
+        update_cache: yes
+        name:
+          - podman
+          - slirp4netns       # Permite redes de usuario sin root en Podman
+          - fuse-overlayfs    # Sistema de ficheros overlay para imágenes en Podman
+        state: present
+
+  tasks:
+    # Autentica Podman contra el ACR para poder descargar imágenes privadas
+    - name: Login en ACR (Podman) - módulo
+      containers.podman.podman_login:
+        registry: "{{ acr_login_server }}"
+        username: "{{ acr_username }}"
+        password: "{{ acr_password }}"  # Viene de group_vars/web.yml
+
+    # Descarga la imagen del portfolio desde el ACR hacia la VM
+    - name: Descargar imagen desde ACR - módulo
+      containers.podman.podman_image:
+        name: "{{ app_image }}"
+
+    # Lanza el contenedor del portfolio; recreate asegura que siempre use la imagen actualizada
+    - name: Levantar contenedor del portfolio - módulo
+      containers.podman.podman_container:
+        name: "{{ app_container_name }}"
+        image: "{{ app_image }}"
+        state: started
+        recreate: true           # Destruye y recrea el contenedor si ya existía
+        restart_policy: always   # El contenedor se reinicia automáticamente si cae
+        ports:
+          - "{{ app_host_port }}:{{ app_container_port }}"
+          - "443:443"

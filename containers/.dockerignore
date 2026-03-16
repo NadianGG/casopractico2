@@ -1,0 +1,11 @@
+# No copiar node_modules ni dist locales al contexto de build
+# (el Dockerfile los genera dentro del contenedor)
+portfolio-astro/node_modules
+portfolio-astro/dist
+portfolio-astro/.astro
+
+# Archivos de desarrollo
+*.md
+.git
+.gitignore
+*.log
